@@ -1,20 +1,63 @@
-[build-system]
-requires = ["hatchling", "hatch-vcs"]
-build-backend = "hatchling.build"
-
 [project]
 name = "kiutils"
-dynamic = ["version"]
-description = "Add your description here"
+version = "1.4.8"
+description = "Simple and SCM-friendly KiCad file parser for KiCad 6.0 and up"
 readme = "README.md"
-requires-python = ">=3.13"
-dependencies = []
+license = "GPL-3.0-only"
+requires-python = ">=3.10"
+authors = [
+    { name = "Marvin Mager", email = "99667992+mvnmgrx@users.noreply.github.com" },
+]
+classifiers = [
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
+    "Operating System :: OS Independent",
+    "Development Status :: 5 - Production/Stable",
+    "Natural Language :: English",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.urls]
+Homepage = "https://github.com/mvnmgrx/kiutils"
+Documentation = "https://kiutils.readthedocs.io"
+Repository = "https://github.com/mvnmgrx/kiutils"
+"Bug Tracker" = "https://github.com/mvnmgrx/kiutils/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kiutils"]
 
 [dependency-groups]
-dev = ["jinja2>=3.1", "sphinx>=9.0", "sphinx-rtd-theme>=3.0"]
+dev = [
+    "ruff>=0.9",
+]
+docs = [
+    "jinja2>=3.1",
+    "sphinx>=8.0",
+    "sphinx-rtd-theme>=3.0",
+]
+test = [
+    "pytest>=8.0",
+]
 
-[tool.hatch.version]
-source = "vcs"
+[tool.ruff]
+target-version = "py310"
+line-length = 120
 
-# [tool.hatch.build.hooks.vcs]
-# version-file = "kiutils/_version.py"
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

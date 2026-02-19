@@ -1,0 +1,58 @@
+[tools]
+python = "3.13"
+
+[tasks.test]
+description = "Run the test suite"
+run = "uv run --group test pytest"
+
+[tasks.lint]
+description = "Run linter checks"
+run = "uv run --group dev ruff check ."
+
+[tasks."lint:fix"]
+description = "Run linter and fix issues"
+run = "uv run --group dev ruff check --fix ."
+
+[tasks.format]
+description = "Format code"
+run = "uv run --group dev ruff format ."
+
+[tasks."format:check"]
+description = "Check code formatting"
+run = "uv run --group dev ruff format --check ."
+
+[tasks.check]
+description = "Run all checks (lint + format check + test)"
+depends = ["lint", "format:check", "test"]
+
+[tasks.docs]
+description = "Build documentation"
+run = "uv run --group docs sphinx-build -b html docs docs/_build"
+
+[tasks.changelog]
+description = "Generate changelog"
+run = "git-cliff -o CHANGELOG.md"
+
+[tasks."changelog:unreleased"]
+description = "Preview unreleased changelog"
+run = "git-cliff --unreleased"
+
+[tasks.bump]
+description = "Bump version based on conventional commits"
+run = "git-cliff --bumped-version"
+
+[tasks.build]
+description = "Build the package"
+run = "uv build"
+
+[tasks.clean]
+description = "Clean build artifacts"
+run = "rm -rf dist/ build/ src/*.egg-info .pytest_cache .ruff_cache htmlcov/ reports/"
+
+[tasks."hooks:install"]
+description = "Install pre-commit hooks via prek"
+run = "prek install"
+
+[tasks."hooks:run"]
+description = "Run pre-commit hooks on all files"
+run = "prek run --all-files"

@@ -1,41 +1,45 @@
-# All testoutput from Python testcases
-*.testoutput*
-reports/*
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
 
-# Temporary files of linters, cov-checks, etc.
-.pytest_cache
+# Test / coverage
+.pytest_cache/
 .coverage
-.mypy_cache
-htmlcov/*
+htmlcov/
+reports/
+*.testoutput*
 
-# Python compilings
-*__pycache__*
+# Linters / type checkers
+.mypy_cache/
+.ruff_cache/
 
-# KiCad project related files
+# Environments
+.env
+.venv/
+venv/
+
+# uv
+uv.lock
+
+# IDE
+.vscode/
+.idea/
+
+# KiCad artifacts
 *fp-info-cache*
 *.kicad_prl*
 *-backups*
 
-# Other stuff
+# Documentation build
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Misc
 *.log
-.vscode/*
-
-# Releases and build stuff
-output/*
-dist/*
-build/*
-src/kiutils.egg-info/*
-
-# Documentation related stuff
-*_build*
-*_static*
-*_templates*
-
-# Environments
-.env
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
+output/
